@@ -137,14 +137,38 @@
     }
     .card-top { display: flex; gap: 13px; align-items: flex-start; }
     .badge {
-      flex: 0 0 48px; height: 48px;
+      flex: 0 0 64px; height: 64px;
       border-radius: 14px;
       display: grid; place-items: center;
       background: var(--brand);
       color: #ffffff;
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 900;
       letter-spacing: -0.02em;
+    }
+    .thumb-wrap {
+      position: relative;
+      flex: 0 0 82px; height: 82px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f1f3f8;
+    }
+    .thumb {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb-num {
+      position: absolute; top: 5px; left: 5px;
+      padding: 2px 6px;
+      border-radius: 7px;
+      background: rgba(255, 90, 44, 0.94);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.22);
     }
     .meta { flex: 1 1 auto; min-width: 0; }
     .meta-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; }
@@ -237,7 +261,7 @@
     <section class="list" id="list">
       <article class="card" data-code="05" data-cat="주방·수납" data-search="05 05번 shipshape 높이조절 2단 슬라이딩 싱크대 선반 배수관 회피 l자 구조 · 2단 높이조절 슬라이딩 선반 주방·수납 주방·수납">
         <div class="card-top">
-          <div class="badge" aria-label="05번">05</div>
+          <div class="thumb-wrap"><img class="thumb" src="./thumbs/05.jpg" alt="Shipshape 높이조절 2단 슬라이딩 싱크대 선반" loading="lazy" /><span class="thumb-num">05</span></div>
           <div class="meta">
             <div class="meta-tags">
               <span class="pill-num">05번 추천템</span>
@@ -254,7 +278,7 @@
       </article>
       <article class="card" data-code="04" data-cat="주방·수납" data-search="04 04번 코멧 언더선반 확장형 수납정리대 주방 상부장 걸이식 · 폭 조절 확장형 언더선반 주방·수납 주방·수납">
         <div class="card-top">
-          <div class="badge" aria-label="04번">04</div>
+          <div class="thumb-wrap"><img class="thumb" src="./thumbs/04.jpg" alt="코멧 언더선반 확장형 수납정리대" loading="lazy" /><span class="thumb-num">04</span></div>
           <div class="meta">
             <div class="meta-tags">
               <span class="pill-num">04번 추천템</span>
@@ -271,7 +295,7 @@
       </article>
       <article class="card" data-code="03" data-cat="겨울·리빙" data-search="03 03번 한일의료기 탄소열선 전기요 m hl-d205(25) m 100x180 · 탄소열선 전기요 난방·침구 겨울·리빙">
         <div class="card-top">
-          <div class="badge" aria-label="03번">03</div>
+          <div class="thumb-wrap"><img class="thumb" src="./thumbs/03.jpg" alt="한일의료기 탄소열선 전기요 M" loading="lazy" /><span class="thumb-num">03</span></div>
           <div class="meta">
             <div class="meta-tags">
               <span class="pill-num">03번 추천템</span>
@@ -288,7 +312,7 @@
       </article>
       <article class="card" data-code="02" data-cat="겨울·리빙" data-search="02 02번 카프 손난로 kf-hw1 양면 발열 · 보조배터리 겸용 손난로 겨울·휴대 겨울·리빙">
         <div class="card-top">
-          <div class="badge" aria-label="02번">02</div>
+          <div class="thumb-wrap"><img class="thumb" src="./thumbs/02.jpg" alt="카프 손난로 KF-HW1" loading="lazy" /><span class="thumb-num">02</span></div>
           <div class="meta">
             <div class="meta-tags">
               <span class="pill-num">02번 추천템</span>
@@ -305,7 +329,7 @@
       </article>
       <article class="card" data-code="01" data-cat="겨울·리빙" data-search="01 01번 코멧 홈 양면 극세사 차렵이불 슈퍼싱글 · 양면 부드러운 극세사 겨울 이불 침구·겨울 겨울·리빙">
         <div class="card-top">
-          <div class="badge" aria-label="01번">01</div>
+          <div class="thumb-wrap"><img class="thumb" src="./thumbs/01.jpg" alt="코멧 홈 양면 극세사 차렵이불" loading="lazy" /><span class="thumb-num">01</span></div>
           <div class="meta">
             <div class="meta-tags">
               <span class="pill-num">01번 추천템</span>
@@ -322,7 +346,7 @@
       </article>
       <article class="card" data-code="2058" data-cat="차량·정리" data-search="2058 2058번 자동차 트렁크 접이식 대용량 정리함 분리형 폴딩 수납함 · 반사 안전 표시 부착 차량·정리 차량·정리">
         <div class="card-top">
-          <div class="badge" aria-label="2058번">2058</div>
+          <div class="thumb-wrap"><img class="thumb" src="./thumbs/2058.jpg" alt="자동차 트렁크 접이식 대용량 정리함" loading="lazy" /><span class="thumb-num">2058</span></div>
           <div class="meta">
             <div class="meta-tags">
               <span class="pill-num">2058번 추천템</span>
@@ -339,7 +363,7 @@
       </article>
       <article class="card" data-code="2056" data-cat="주방·수납" data-search="2056 2056번 미아존 sus304 확장형 식기건조대 길이조절 1단 싱크대 · 수저통 물받이 포함 주방·수납 주방·수납">
         <div class="card-top">
-          <div class="badge" aria-label="2056번">2056</div>
+          <div class="thumb-wrap"><img class="thumb" src="./thumbs/2056.jpg" alt="미아존 SUS304 확장형 식기건조대" loading="lazy" /><span class="thumb-num">2056</span></div>
           <div class="meta">
             <div class="meta-tags">
               <span class="pill-num">2056번 추천템</span>
@@ -356,7 +380,7 @@
       </article>
       <article class="card" data-code="2053" data-cat="주방·수납" data-search="2053 2053번 삼익가구 엘라 슬라이딩 9자 붙박이장 무광 솔리드 · 방문설치 슬라이딩 수납장 가구·수납 주방·수납">
         <div class="card-top">
-          <div class="badge" aria-label="2053번">2053</div>
+          <div class="thumb-wrap"><img class="thumb" src="./thumbs/2053.jpg" alt="삼익가구 엘라 슬라이딩 9자 붙박이장" loading="lazy" /><span class="thumb-num">2053</span></div>
           <div class="meta">
             <div class="meta-tags">
               <span class="pill-num">2053번 추천템</span>
@@ -373,7 +397,7 @@
       </article>
       <article class="card" data-code="2052" data-cat="가구·인테리어" data-search="2052 2052번 접이식 다기능 확장 식탁 테이블 4인용 공간절약 변신 · 접이식 수납 식탁 가구·변신 가구·인테리어">
         <div class="card-top">
-          <div class="badge" aria-label="2052번">2052</div>
+          <div class="thumb-wrap"><img class="thumb" src="./thumbs/2052.jpg" alt="접이식 다기능 확장 식탁 테이블" loading="lazy" /><span class="thumb-num">2052</span></div>
           <div class="meta">
             <div class="meta-tags">
               <span class="pill-num">2052번 추천템</span>
