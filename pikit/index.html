@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>픽잇(PIKIT) 추천템 제품 링크 모음</title>
+  <meta name="description" content="네이버 클립 픽잇(@binarya00) 영상 속 추천 생활꿀템을 번호로 빠르게 찾는 공식 제품 링크 모음 페이지입니다." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://yonggunyoung.github.io/pikit/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="픽잇(PIKIT) 추천템 제품 링크 모음" />
+  <meta property="og:description" content="영상 속 번호(01, 02, 03...)로 바로 찾는 픽잇 추천템 링크 허브" />
+  <meta property="og:url" content="https://yonggunyoung.github.io/pikit/" />
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-soft: #fff6f3;
+      --border: #e5e8f0;
+      --text: #141824;
+      --muted: #5d6679;
+      --brand: #ff5a2c;
+      --brand-dark: #e2461a;
+      --brand-soft: rgba(255, 90, 44, 0.11);
+      --shadow: 0 6px 20px rgba(20, 24, 36, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; padding: 24px 16px 56px; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 18px 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .brand-mark {
+      width: 60px; height: 60px;
+      border-radius: 18px;
+      margin: 0 auto 10px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, #ff6a3d, #ff3e1f);
+      color: #fff;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+      box-shadow: 0 10px 22px rgba(255, 90, 44, 0.28);
+    }
+    h1 { margin: 0 0 6px; font-size: 21px; font-weight: 800; letter-spacing: -0.025em; }
+    .subhead { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+    .subhead strong { color: var(--brand-dark); }
+    .ftc {
+      margin: 12px 0 14px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: #eef1f7;
+      color: #4b5568;
+      font-size: 11.8px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .search-wrap { position: sticky; top: 8px; z-index: 20; margin-bottom: 12px; }
+    .search-box {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+      box-shadow: 0 4px 14px rgba(20, 24, 36, 0.05);
+      transition: border-color 0.15s ease;
+    }
+    .search-box:focus { border-color: var(--brand); }
+    .chips {
+      display: flex; gap: 7px; overflow-x: auto; padding: 2px 0 12px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #ffffff;
+    }
+    .spotlight-banner {
+      display: none;
+      margin-bottom: 10px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid rgba(255, 90, 44, 0.35);
+      color: var(--brand-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .spotlight-banner.show { display: flex; }
+    .spotlight-reset {
+      border: 0; background: #fff; color: var(--brand-dark);
+      padding: 4px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .list { display: flex; flex-direction: column; gap: 11px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      box-shadow: var(--shadow);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .card.spotlight {
+      border: 2px solid var(--brand);
+      background: var(--surface-soft);
+    }
+    .card-top { display: flex; gap: 13px; align-items: flex-start; }
+    .badge {
+      flex: 0 0 48px; height: 48px;
+      border-radius: 14px;
+      display: grid; place-items: center;
+      background: var(--brand);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .meta { flex: 1 1 auto; min-width: 0; }
+    .meta-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; }
+    .pill-num {
+      padding: 2px 8px; border-radius: 999px;
+      background: var(--brand-soft); color: var(--brand-dark);
+      font-size: 11px; font-weight: 800;
+    }
+    .pill-cat {
+      padding: 2px 8px; border-radius: 999px;
+      background: #eef1f7; color: #525d73;
+      font-size: 11px; font-weight: 700;
+    }
+    .title {
+      margin: 0; font-size: 15.8px; font-weight: 800;
+      line-height: 1.38; color: var(--text); word-break: keep-all;
+    }
+    .sub {
+      margin: 4px 0 0; font-size: 12.6px; color: var(--muted);
+      line-height: 1.45; word-break: keep-all;
+    }
+    .card-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .btn-buy {
+      flex: 1 1 auto;
+      display: inline-flex; justify-content: center; align-items: center;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--brand);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .btn-buy:hover, .btn-buy:active { background: var(--brand-dark); }
+    .btn-copy {
+      flex: 0 0 auto;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f8f9fc;
+      color: #364152;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .empty {
+      display: none; text-align: center; padding: 36px 12px;
+      color: var(--muted); font-size: 14px;
+    }
+    .footer {
+      margin-top: 28px; text-align: center;
+      color: #7b8497; font-size: 11.5px; line-height: 1.65;
+    }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+      background: #141824; color: #fff; padding: 9px 16px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease; z-index: 50;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="brand-mark">픽잇</div>
+      <h1>픽잇 추천템 링크 모음</h1>
+      <p class="subhead">네이버 클립 <strong>@binarya00</strong> 영상 속 번호를 입력하면<br />해당 제품 링크로 바로 이동할 수 있습니다.</p>
+    </header>
+
+    <div class="ftc">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br />실시간 가격과 재고는 쿠팡 상품 페이지 기준으로 변동될 수 있습니다.</div>
+
+    <div class="search-wrap">
+      <input id="q" class="search-box" type="search" inputmode="search" placeholder="번호(예: 05, 04) 또는 상품명 검색" aria-label="번호 또는 상품명 검색" />
+    </div>
+
+    <nav class="chips" id="chips" aria-label="카테고리 필터">
+        <button type="button" class="chip active" data-cat="전체">전체</button>
+        <button type="button" class="chip" data-cat="주방·수납">주방·수납</button>
+        <button type="button" class="chip" data-cat="겨울·리빙">겨울·리빙</button>
+        <button type="button" class="chip" data-cat="차량·정리">차량·정리</button>
+        <button type="button" class="chip" data-cat="가구·인테리어">가구·인테리어</button>
+    </nav>
+
+    <div class="spotlight-banner" id="spotBanner">
+      <span id="spotText">선택한 추천템이 맨 위에 고정되었습니다.</span>
+      <button type="button" class="spotlight-reset" id="spotReset">전체 보기</button>
+    </div>
+
+    <section class="list" id="list">
+      <article class="card" data-code="05" data-cat="주방·수납" data-search="05 05번 shipshape 높이조절 2단 슬라이딩 싱크대 선반 배수관 회피 l자 구조 · 2단 높이조절 슬라이딩 선반 주방·수납 주방·수납">
+        <div class="card-top">
+          <div class="badge" aria-label="05번">05</div>
+          <div class="meta">
+            <div class="meta-tags">
+              <span class="pill-num">05번 추천템</span>
+              <span class="pill-cat">주방·수납</span>
+            </div>
+            <h2 class="title">Shipshape 높이조절 2단 슬라이딩 싱크대 선반</h2>
+            <p class="sub">배수관 회피 L자 구조 · 2단 높이조절 슬라이딩 선반</p>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn-buy" href="https://link.coupang.com/a/jIlJF88V1U" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 확인하기 →</a>
+          <button type="button" class="btn-copy" data-copy-url="https://yonggunyoung.github.io/pikit/?n=05" aria-label="05번 링크 복사">공유</button>
+        </div>
+      </article>
+      <article class="card" data-code="04" data-cat="주방·수납" data-search="04 04번 코멧 언더선반 확장형 수납정리대 주방 상부장 걸이식 · 폭 조절 확장형 언더선반 주방·수납 주방·수납">
+        <div class="card-top">
+          <div class="badge" aria-label="04번">04</div>
+          <div class="meta">
+            <div class="meta-tags">
+              <span class="pill-num">04번 추천템</span>
+              <span class="pill-cat">주방·수납</span>
+            </div>
+            <h2 class="title">코멧 언더선반 확장형 수납정리대</h2>
+            <p class="sub">주방 상부장 걸이식 · 폭 조절 확장형 언더선반</p>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn-buy" href="https://link.coupang.com/a/jHER3ZmOJ2" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 확인하기 →</a>
+          <button type="button" class="btn-copy" data-copy-url="https://yonggunyoung.github.io/pikit/?n=04" aria-label="04번 링크 복사">공유</button>
+        </div>
+      </article>
+      <article class="card" data-code="03" data-cat="겨울·리빙" data-search="03 03번 한일의료기 탄소열선 전기요 m hl-d205(25) m 100x180 · 탄소열선 전기요 난방·침구 겨울·리빙">
+        <div class="card-top">
+          <div class="badge" aria-label="03번">03</div>
+          <div class="meta">
+            <div class="meta-tags">
+              <span class="pill-num">03번 추천템</span>
+              <span class="pill-cat">난방·침구</span>
+            </div>
+            <h2 class="title">한일의료기 탄소열선 전기요 M</h2>
+            <p class="sub">HL-D205(25) M 100x180 · 탄소열선 전기요</p>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn-buy" href="https://link.coupang.com/a/jyvhaOnqM0" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 확인하기 →</a>
+          <button type="button" class="btn-copy" data-copy-url="https://yonggunyoung.github.io/pikit/?n=03" aria-label="03번 링크 복사">공유</button>
+        </div>
+      </article>
+      <article class="card" data-code="02" data-cat="겨울·리빙" data-search="02 02번 카프 손난로 kf-hw1 양면 발열 · 보조배터리 겸용 손난로 겨울·휴대 겨울·리빙">
+        <div class="card-top">
+          <div class="badge" aria-label="02번">02</div>
+          <div class="meta">
+            <div class="meta-tags">
+              <span class="pill-num">02번 추천템</span>
+              <span class="pill-cat">겨울·휴대</span>
+            </div>
+            <h2 class="title">카프 손난로 KF-HW1</h2>
+            <p class="sub">양면 발열 · 보조배터리 겸용 손난로</p>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn-buy" href="https://link.coupang.com/a/jyu3ByZSai" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 확인하기 →</a>
+          <button type="button" class="btn-copy" data-copy-url="https://yonggunyoung.github.io/pikit/?n=02" aria-label="02번 링크 복사">공유</button>
+        </div>
+      </article>
+      <article class="card" data-code="01" data-cat="겨울·리빙" data-search="01 01번 코멧 홈 양면 극세사 차렵이불 슈퍼싱글 · 양면 부드러운 극세사 겨울 이불 침구·겨울 겨울·리빙">
+        <div class="card-top">
+          <div class="badge" aria-label="01번">01</div>
+          <div class="meta">
+            <div class="meta-tags">
+              <span class="pill-num">01번 추천템</span>
+              <span class="pill-cat">침구·겨울</span>
+            </div>
+            <h2 class="title">코멧 홈 양면 극세사 차렵이불</h2>
+            <p class="sub">슈퍼싱글 · 양면 부드러운 극세사 겨울 이불</p>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn-buy" href="https://link.coupang.com/a/jBLzCtHfci" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 확인하기 →</a>
+          <button type="button" class="btn-copy" data-copy-url="https://yonggunyoung.github.io/pikit/?n=01" aria-label="01번 링크 복사">공유</button>
+        </div>
+      </article>
+      <article class="card" data-code="2058" data-cat="차량·정리" data-search="2058 2058번 자동차 트렁크 접이식 대용량 정리함 분리형 폴딩 수납함 · 반사 안전 표시 부착 차량·정리 차량·정리">
+        <div class="card-top">
+          <div class="badge" aria-label="2058번">2058</div>
+          <div class="meta">
+            <div class="meta-tags">
+              <span class="pill-num">2058번 추천템</span>
+              <span class="pill-cat">차량·정리</span>
+            </div>
+            <h2 class="title">자동차 트렁크 접이식 대용량 정리함</h2>
+            <p class="sub">분리형 폴딩 수납함 · 반사 안전 표시 부착</p>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn-buy" href="https://link.coupang.com/a/jEdR35il2q" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 확인하기 →</a>
+          <button type="button" class="btn-copy" data-copy-url="https://yonggunyoung.github.io/pikit/?n=2058" aria-label="2058번 링크 복사">공유</button>
+        </div>
+      </article>
+      <article class="card" data-code="2056" data-cat="주방·수납" data-search="2056 2056번 미아존 sus304 확장형 식기건조대 길이조절 1단 싱크대 · 수저통 물받이 포함 주방·수납 주방·수납">
+        <div class="card-top">
+          <div class="badge" aria-label="2056번">2056</div>
+          <div class="meta">
+            <div class="meta-tags">
+              <span class="pill-num">2056번 추천템</span>
+              <span class="pill-cat">주방·수납</span>
+            </div>
+            <h2 class="title">미아존 SUS304 확장형 식기건조대</h2>
+            <p class="sub">길이조절 1단 싱크대 · 수저통 물받이 포함</p>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn-buy" href="https://link.coupang.com/a/jBzz6NBBZI" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 확인하기 →</a>
+          <button type="button" class="btn-copy" data-copy-url="https://yonggunyoung.github.io/pikit/?n=2056" aria-label="2056번 링크 복사">공유</button>
+        </div>
+      </article>
+      <article class="card" data-code="2053" data-cat="주방·수납" data-search="2053 2053번 삼익가구 엘라 슬라이딩 9자 붙박이장 무광 솔리드 · 방문설치 슬라이딩 수납장 가구·수납 주방·수납">
+        <div class="card-top">
+          <div class="badge" aria-label="2053번">2053</div>
+          <div class="meta">
+            <div class="meta-tags">
+              <span class="pill-num">2053번 추천템</span>
+              <span class="pill-cat">가구·수납</span>
+            </div>
+            <h2 class="title">삼익가구 엘라 슬라이딩 9자 붙박이장</h2>
+            <p class="sub">무광 솔리드 · 방문설치 슬라이딩 수납장</p>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn-buy" href="https://link.coupang.com/a/jBeMARPGyi" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 확인하기 →</a>
+          <button type="button" class="btn-copy" data-copy-url="https://yonggunyoung.github.io/pikit/?n=2053" aria-label="2053번 링크 복사">공유</button>
+        </div>
+      </article>
+      <article class="card" data-code="2052" data-cat="가구·인테리어" data-search="2052 2052번 접이식 다기능 확장 식탁 테이블 4인용 공간절약 변신 · 접이식 수납 식탁 가구·변신 가구·인테리어">
+        <div class="card-top">
+          <div class="badge" aria-label="2052번">2052</div>
+          <div class="meta">
+            <div class="meta-tags">
+              <span class="pill-num">2052번 추천템</span>
+              <span class="pill-cat">가구·변신</span>
+            </div>
+            <h2 class="title">접이식 다기능 확장 식탁 테이블</h2>
+            <p class="sub">4인용 공간절약 변신 · 접이식 수납 식탁</p>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn-buy" href="https://link.coupang.com/a/jBapjx4Yh2" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 확인하기 →</a>
+          <button type="button" class="btn-copy" data-copy-url="https://yonggunyoung.github.io/pikit/?n=2052" aria-label="2052번 링크 복사">공유</button>
+        </div>
+      </article>
+    </section>
+    <div class="empty" id="empty">조건에 맞는 추천템이 없습니다. 번호나 검색어를 다시 확인해 주세요.</div>
+
+    <footer class="footer">
+      등록 추천템 9개 · 업데이트 2026-12-23<br />
+      품절·옵션 변동 상품은 실시간 판매 페이지 기준으로 안내됩니다.
+    </footer>
+  </main>
+  <div class="toast" id="toast">링크를 복사했습니다.</div>
+  <script>
+    (function () {
+      var input = document.getElementById('q');
+      var listEl = document.getElementById('list');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+      var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+      var empty = document.getElementById('empty');
+      var spotBanner = document.getElementById('spotBanner');
+      var spotText = document.getElementById('spotText');
+      var spotReset = document.getElementById('spotReset');
+      var toast = document.getElementById('toast');
+      var activeCat = '전체';
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(function () { toast.classList.remove('show'); }, 1800);
+      }
+
+      function applyFilter() {
+        var term = (input.value || '').trim().toLowerCase();
+        var shown = 0;
+        cards.forEach(function (c) {
+          var catOk = activeCat === '전체' || c.getAttribute('data-cat') === activeCat;
+          var termOk = !term || (c.getAttribute('data-search') || '').indexOf(term) !== -1;
+          var show = catOk && termOk;
+          c.style.display = show ? 'block' : 'none';
+          if (show) shown++;
+        });
+        empty.style.display = shown ? 'none' : 'block';
+      }
+
+      input.addEventListener('input', applyFilter);
+      chips.forEach(function (ch) {
+        ch.addEventListener('click', function () {
+          activeCat = ch.getAttribute('data-cat') || '전체';
+          chips.forEach(function (x) { x.classList.toggle('active', x === ch); });
+          applyFilter();
+        });
+      });
+
+      document.querySelectorAll('.btn-copy').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var u = btn.getAttribute('data-copy-url') || location.href;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(u).then(function () { showToast('추천템 링크를 복사했습니다.'); });
+          } else {
+            showToast(u);
+          }
+        });
+      });
+
+      var params = new URLSearchParams(location.search);
+      var hashCode = (location.hash || '').replace(/^#/, '').trim();
+      var targetCode = (params.get('n') || params.get('code') || hashCode || '').trim();
+      if (targetCode) {
+        var hit = cards.find(function (c) {
+          return (c.getAttribute('data-code') || '').toLowerCase() === targetCode.toLowerCase();
+        });
+        if (hit) {
+          hit.classList.add('spotlight');
+          listEl.insertBefore(hit, listEl.firstChild);
+          spotText.textContent = targetCode + '번 추천템을 맨 위에 고정했습니다.';
+          spotBanner.classList.add('show');
+        } else {
+          input.value = targetCode;
+          applyFilter();
+        }
+      }
+      spotReset.addEventListener('click', function () {
+        cards.forEach(function (c) { c.classList.remove('spotlight'); });
+        spotBanner.classList.remove('show');
+        input.value = '';
+        activeCat = '전체';
+        chips.forEach(function (x, i) { x.classList.toggle('active', i === 0); });
+        applyFilter();
+      });
+    })();
+  </script>
+</body>
+</html>
