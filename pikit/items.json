@@ -1,7 +1,7 @@
 {
   "siteUrl": "https://yonggunyoung.github.io/pikit/",
-  "updatedAt": "2026-12-25T09:08:37.001+09:00",
-  "count": 11,
+  "updatedAt": "2026-12-25T12:43:36.132+09:00",
+  "count": 12,
   "items": [
     {
       "code": "07",
@@ -79,6 +79,17 @@
       "category": "침구·겨울",
       "status": "active",
       "addedAt": "2026-12-22T00:05:00+09:00"
+    },
+    {
+      "code": "2066",
+      "number": 2066,
+      "title": "접이식 수납장",
+      "subtitle": "다만 팔만 원대라 자리 먼저 재야 할 듯해요",
+      "url": "https://link.coupang.com/a/jKW41uLNh6",
+      "videoId": null,
+      "category": "추천템",
+      "status": "active",
+      "addedAt": "2026-12-25T12:43:36.132+09:00"
     },
     {
       "code": "2058",
