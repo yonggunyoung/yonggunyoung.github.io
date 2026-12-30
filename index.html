@@ -6,11 +6,11 @@
 <meta name="google-site-verification" content="Vo-GgNOQDUtJSXxMaxFkS-1bsRk7Zw6GwXibUEXXrvk" />
 <meta name="google-site-verification" content="sRwPUtCITiIY9dqKXpz9JmtKhwlaYrbiL_GL3ZkebuQ" />
 <meta name="naver-site-verification" content="bbe86dc5971557b118a838a13fff77ff6a1143c5" />
-<title>셀렉트기어 SELECT GEAR — 공식몰 실할인 검증 &amp; 단점 비교</title>
-<meta name="description" content="공식 판매처 실할인 최대 57% 검증. 가열식 가습기, 탄소매트, 베이직북, 공기청정기, 음식물처리기의 가격과 단점을 깔끔하게 비교하세요." />
+<title>셀렉트기어 SELECT GEAR — 공식몰 가격 비교 &amp; 단점 비교</title>
+<meta name="description" content="공식 판매처의 가격과 제품별 단점을 함께 비교하세요. 가열식 가습기, 탄소매트, 베이직북, 공기청정기, 음식물처리기의 가격과 단점을 깔끔하게 비교하세요." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="셀렉트기어 SELECT GEAR — 공식몰 실할인 검증 큐레이션" />
-<meta property="og:description" content="공식 판매처 정가 대비 최대 57% 실할인 · 실구매 리뷰 검증 제품만 엄선했습니다." />
+<meta property="og:title" content="셀렉트기어 SELECT GEAR — 공식몰 가격 비교 큐레이션" />
+<meta property="og:description" content="공식 판매처 가격 비교 · 실구매 리뷰 검증 제품만 엄선했습니다." />
 <meta property="og:url" content="https://yonggunyoung.github.io/" />
 <meta property="og:image" content="https://yonggunyoung.github.io/cards/3l-dd791f-269952/slide_01_cover.png" />
 <link rel="canonical" href="https://yonggunyoung.github.io/" />
@@ -100,6 +100,13 @@
     .bar-in { padding:8px 12px; gap:8px; }
     main { padding:12px 12px 56px; }
     .grid { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px 10px; }
+  }
+  @media (max-width:388px) {
+    .head-in { display:grid; grid-template-columns:auto minmax(0,1fr); }
+    .logo { font-size:18px; }
+    .search-box { grid-column:1 / -1; }
+    .nav-right { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; white-space:normal; }
+    .nav-right > * { font-size:12px; padding:7px 2px; text-align:center; justify-content:center; word-break:keep-all; }
   }
 
   /* 5. 하이-콘트라스트 쿠팡·오렌지 포인트 커머스 카드 */
@@ -206,7 +213,10 @@
   .modal-card h3 { margin:0 0 10px; font-size:17px; }
   .modal-card ul { margin:0 0 16px; padding-left:18px; font-size:13.5px; color:var(--sub); line-height:1.75; }
   .modal-close { width:100%; padding:11px; border:0; border-radius:9px; background:var(--ink); color:#fff; font-weight:800; cursor:pointer; }
-</style>
+ .fomo-timer{font-variant-numeric:tabular-nums;white-space:nowrap}
+    button:focus-visible,a:focus-visible{outline:3px solid #196bcc;outline-offset:3px}
+    @media(max-width:540px){div:has(> #price-as-of){display:flex;flex-wrap:wrap;gap:3px 6px;height:auto;line-height:1.6;justify-content:center}}
+  </style>
 </head>
 <body>
 <!-- DEALCATCH_LIVE_BANNER --><div style='background:linear-gradient(90deg,#E11D48,#EA580C);color:#fff;padding:12px 16px;text-align:center;font-family:"Malgun Gothic",sans-serif;font-size:14.5px;font-weight:800;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;'><span>🔥 NEW · 2시간마다 자동 갱신되는 쿠팡 오늘의 골드박스 · 커뮤니티 급등 역대가 특가 보드</span><a href='./deals/' style='background:#FEF08A;color:#0F172A;padding:6px 14px;border-radius:99px;text-decoration:none;font-weight:900;font-size:13px;'>실시간 특가 보러가기 →</a></div>
@@ -214,15 +224,14 @@
 
 <div class="fomo-bar">
   <span class="fomo-dot"></span>
-  <span>공식 판매처 실할인 최대 <strong>57%</strong> 검증 중 · 다음 가격 재확인까지</span>
-  <span class="fomo-timer" id="next-check-timer">--:--:--</span>
+  <span>가격 자료 기준일</span> <time class="fomo-timer" id="price-as-of">2026-12-11</time><span>결제 전 판매처 가격을 확인하세요.</span>
 </div>
 
 <header>
   <div class="head-in">
     <a class="logo" href="./index.html">SELECT<span>GEAR</span></a>
     <div class="search-box">
-      <input id="q-search" type="search" placeholder="가습기, 탄소매트, 베이직북, 공기청정기 검색" />
+      <input id="q-search" type="search" aria-label="제품명이나 브랜드로 검색" placeholder="가습기, 탄소매트, 베이직북, 공기청정기 검색" />
     </div>
     <div class="nav-right">
       <a class="vip-nav-btn" href="./vip.html">VIP 폐쇄몰</a>
@@ -239,7 +248,7 @@
     <div class="ctrl-right">
       <div class="mode-seg" id="price-mode-tabs">
         <button class="mode-btn active" data-mode="lump">할인가</button>
-        <button class="mode-btn" data-mode="m12">월 할부</button>
+        <button class="mode-btn" data-mode="m12">월 환산</button>
         <button class="mode-btn" data-mode="daily">하루</button>
       </div>
       <select class="sort-sel" id="flt-sort">
@@ -254,7 +263,7 @@
 
 <main>
   <div class="meta-row">
-    <span id="count-lbl"><strong>0</strong>개 공식몰 검증 상품</span>
+    <span id="count-lbl" role="status"><strong>0</strong>개 공식몰 검증 상품</span>
     <span id="stamp-lbl">[광고] 네이버 쇼핑 커넥트·쿠팡 파트너스 제휴 안내</span>
   </div>
   <section class="grid" id="product-grid"></section>
@@ -263,7 +272,7 @@
     <div>
       <div style="font-size:11.5px;font-weight:900;color:#ffe08a;margin-bottom:3px;">MEMBERS ONLY · 공식 브랜드스토어 안전결제</div>
       <div style="font-size:16.5px;font-weight:900;">초대 회원 전용 VIP 시크릿몰 (구독자 코드: SELECT)</div>
-      <div style="font-size:12.5px;color:#cbd5e1;margin-top:2px;">공식 정가 대비 최대 57% 검증 특가 · 클릭 즉시 네이버페이·카드 공식몰 연결</div>
+      <div style="font-size:12.5px;color:#cbd5e1;margin-top:2px;">제품별 정가와 확인 당시 판매가 비교 특가 · 클릭 즉시 네이버페이·카드 공식몰 연결</div>
     </div>
     <a class="vip-strip-cta" href="./vip.html">VIP 시크릿몰 입장하기 →</a>
   </section>
@@ -281,7 +290,7 @@
     <h3>셀렉트기어 선별 · 가격 검증 기준</h3>
     <ul>
       <li><strong>허위 정가 0%:</strong> 공식 브랜드 스토어 실측 정가·할인율(19~57%)만 표기합니다.</li>
-      <li><strong>실구매 리뷰 검증:</strong> 실제 구매 후기가 쌓인 검증 모델 위주로 매일 10:15·19:15 재확인합니다.</li>
+      <li><strong>실구매 리뷰 검증:</strong> 실제 구매 후기가 쌓인 검증 모델 위주로 가격을 비교합니다. 현재 가격과 재고는 판매처에서 확인하세요.</li>
       <li><strong>단점 먼저 공개:</strong> 각 상품의 <em>[단점·비교]</em>에서 경쟁 모델 비교표·전기세·불만 3가지를 먼저 확인하세요.</li>
     </ul>
     <button class="modal-close" onclick="toggleModal(false)">확인</button>
@@ -297,26 +306,9 @@ function toggleModal(show) {
   document.getElementById('info-modal').classList.toggle('open', !!show);
 }
 
-// 실제 다음 가격 재검증 시각(매일 10:15 / 19:15 KST)까지 남은 시간 계산 (허위 타이머 X)
-function updateCountdown() {
-  const now = new Date();
-  const kst = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Seoul' }));
-  const targets = [
-    new Date(kst.getFullYear(), kst.getMonth(), kst.getDate(), 10, 15, 0),
-    new Date(kst.getFullYear(), kst.getMonth(), kst.getDate(), 19, 15, 0),
-    new Date(kst.getFullYear(), kst.getMonth(), kst.getDate() + 1, 10, 15, 0),
-  ];
-  const nextT = targets.find(t => t > kst) || targets[2];
-  let sec = Math.max(0, Math.floor((nextT - kst) / 1000));
-  const hh = String(Math.floor(sec / 3600)).padStart(2, '0');
-  sec %= 3600;
-  const mm = String(Math.floor(sec / 60)).padStart(2, '0');
-  const ss = String(sec % 60).padStart(2, '0');
-  const el = document.getElementById('next-check-timer');
-  if (el) el.textContent = hh + ':' + mm + ':' + ss;
-}
-updateCountdown();
-setInterval(updateCountdown, 1000);
+const asOf = document.getElementById('price-as-of');
+asOf.textContent = HUB_DATA.updated_at.slice(0,10);
+asOf.dateTime = asOf.textContent;
 
 function trackClick(itemId, nicheId) {
   try {
@@ -337,7 +329,7 @@ function renderCard(p, popAnim) {
   let subLine = '월 ' + fmt(p.monthly_12) + '원(12개월) · 하루 ' + fmt(p.daily_price) + '원';
   if (state.priceMode === 'm12') {
     mainPrice = '월 ' + fmt(p.monthly_12) + '원';
-    subLine = '12개월 환산 · 총 ' + fmt(p.price) + '원';
+    subLine = '12개월 단순 환산 · 총 ' + fmt(p.price) + '원';
   } else if (state.priceMode === 'daily') {
     mainPrice = '하루 ' + fmt(p.daily_price) + '원';
     subLine = p.price_frame_years + '년 기준 · 총 ' + fmt(p.price) + '원';
@@ -379,12 +371,21 @@ function renderCard(p, popAnim) {
   `;
 }
 
+const normalize = text => text.normalize('NFKC').toLowerCase();
+function resetFilters(){
+  state.q=''; state.niche='all'; state.sort='best';
+  document.getElementById('q-search').value='';
+  document.getElementById('flt-sort').selectedIndex=0;
+  document.querySelectorAll('.cat-pill').forEach(b=>b.classList.toggle('active',b.dataset.val==='all'));
+  render();
+  document.getElementById('q-search').focus();
+}
 function filtered() {
   let arr = (HUB_DATA.products || []).filter(p => {
     if (state.niche !== 'all' && p.niche_id !== state.niche) return false;
     if (state.q) {
       const hay = (p.display_name + ' ' + p.name + ' ' + p.brand + ' ' + p.short_label).toLowerCase();
-      if (!hay.includes(state.q.toLowerCase())) return false;
+      if (!normalize(state.q).split(/\s+/).every(word => normalize(hay).includes(word) || normalize(hay).replace(/\s+/g,'').includes(word))) return false;
     }
     return true;
   });
@@ -395,15 +396,16 @@ function filtered() {
 }
 
 function render(popAnim = false) {
+  document.querySelectorAll('.cat-pill,.mode-btn').forEach(b=>b.setAttribute('aria-pressed',String(b.classList.contains('active'))));
   const list = filtered();
   document.getElementById('count-lbl').innerHTML = '<strong>' + list.length + '</strong>개 공식몰 검증 상품';
   document.getElementById('product-grid').innerHTML = list.length
     ? list.map(p => renderCard(p, popAnim)).join('')
-    : '<div style="padding:48px 16px;text-align:center;color:var(--muted);grid-column:1/-1;">검색 결과가 없습니다.</div>';
+    : '<div style="padding:48px 16px;text-align:center;color:var(--muted);grid-column:1/-1;">조건에 맞는 제품이 없습니다. <button class="nav-btn" onclick="resetFilters()">검색과 분류 초기화</button></div>';
 }
 
 function init() {
-  document.getElementById('updated-stamp').textContent = '최근 가격·재고 검증: ' + HUB_DATA.updated_at + ' (매일 10:15 · 19:15 갱신)';
+  document.getElementById('updated-stamp').textContent = '가격 자료 기준 ' + HUB_DATA.updated_at + ' · 실제 가격과 재고는 달라질 수 있습니다.';
   const cats = [['all', '전체']];
   const seen = new Set();
   for (const p of (HUB_DATA.products || [])) {
